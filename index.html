@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía de productividad digital · PRODASEII</title>
+<meta name="claude:search" content="Guía educativa interactiva de productividad digital para participantes de PRODASEII. Explica ChatGPT, Notion y Todoist con conceptos, tablas comparativas, diagramas de flujo, instrucciones breves, biblioteca de prompts reutilizables, glosario y enlaces oficiales. Micrositio con navegación lateral, similar a un manual o curso de gestión del tiempo y proyectos.">
+<style>
+:root{--bg:#F3F6FA;--surface:#fff;--ink:#102A43;--muted:#486581;--line:#d5dee8;--p1:#102A43;--p2:#176B87;--p3:#39A9DB;--gpt:#10a37f;--not:#37352f;--todo:#e44332;--side:#102A43;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1b2b;--surface:#122a40;--ink:#F3F6FA;--muted:#9fb3c8;--line:#244563;--not:#d9d9d9;--side:#08121d}}
+:root[data-theme="dark"]{--bg:#0b1b2b;--surface:#122a40;--ink:#F3F6FA;--muted:#9fb3c8;--line:#244563;--not:#d9d9d9;--side:#08121d}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--side);color:#F3F6FA;position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 14px;display:flex;flex-direction:column;gap:2px}
+aside .brand{font-weight:800;letter-spacing:.06em;font-size:13px;color:var(--p3)}
+aside .ttl{font-weight:700;font-size:17px;margin:2px 0 16px;line-height:1.25}
+aside a{color:#bcd0e4;text-decoration:none;font-size:14px;padding:7px 10px;border-radius:8px;display:flex;gap:8px}
+aside a:hover{background:rgba(255,255,255,.08)}
+aside a.on{background:var(--p2);color:#fff}
+aside a b{opacity:.6;font-weight:600;min-width:18px}
+aside button{margin-top:auto;background:transparent;color:#bcd0e4;border-color:rgba(255,255,255,.25)}
+main{padding:36px clamp(16px,4vw,48px) 60px;max-width:980px;width:100%}
+.sec{display:none}.sec.show{display:block}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--p2);font-weight:700}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:6px 0 12px}
+h2{font-size:26px;margin:4px 0 8px}
+h3{font-size:18px;margin:30px 0 8px}
+p{margin:8px 0}
+.lead{font-size:18px;color:var(--muted);max-width:680px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:12px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card b{display:block;margin-bottom:2px}
+.tool{border-top:5px solid var(--c)}.tool>b{color:var(--c)}
+.g{--c:var(--gpt)}.n{--c:var(--not)}.t{--c:var(--todo)}
+.tip{border-left:4px solid var(--p3);background:var(--surface);padding:10px 14px;border-radius:0 10px 10px 0;margin:16px 0}
+.warn{border-left-color:#eb8909}
+ol.how,ul.pl{margin:8px 0;padding-left:22px}
+ol.how li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);color:var(--muted);font-weight:600}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:var(--p2)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{min-height:64px;resize:vertical}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px}
+button.on{background:var(--p2);color:#fff;border-color:var(--p2)}
+.out{background:var(--p1);color:#F3F6FA;border-radius:10px;padding:14px;white-space:pre-wrap;font-size:14px;margin-top:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.st{border:0;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;color:#102A43}
+.s0{background:#e3e8ef}.s1{background:#ffe08a}.s2{background:#a7e8c3}
+.board{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(130px,1fr))}
+.col{background:var(--bg);border-radius:10px;padding:8px}
+.col h4{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;font-size:14px}
+.item small{display:block;color:var(--muted)}
+.task{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-weight:400;margin:0;color:var(--ink);font-size:16px}
+.task input{width:20px;height:20px;accent-color:var(--todo);flex:none}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.task em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow button{padding:12px 16px;font-weight:700;border-width:2px;border-color:var(--c);color:var(--c)}
+.flow button.on{background:var(--c);color:#fff}
+.flow i{color:var(--muted);font-style:normal}
+.loop{font-size:13px;color:var(--muted);margin:-6px 0 10px}
+.pr{position:relative}
+.pr .cat{font-size:12px;font-weight:700;color:var(--p2)}
+.pr pre{white-space:pre-wrap;font:inherit;font-size:14px;margin:6px 0 10px}
+dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:2px 0 0;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;margin-top:36px;gap:10px}
+a.ext{color:var(--p2);font-weight:600}
+@media (max-width:820px){
+ body{display:block}
+ aside{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:auto;flex-direction:row;overflow-x:auto;padding:8px 10px;align-items:center;gap:4px}
+ aside .brand,aside .ttl{display:none}
+ aside a{white-space:nowrap}aside button{margin:0 0 0 auto}
+ .board{grid-template-columns:1fr}
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--side);z-index:30}
+</style>
+</head>
+<body>
+<aside id="side"></aside>
+<main>
+
+<!-- INICIO -->
+<div class="sec" id="s-inicio">
+<span class="tag">Guía de productividad digital · PRODASEII</span>
+<h1>Productividad inteligente</h1>
+<p class="lead">Aprende a gestionar tu tiempo y tus proyectos combinando tres herramientas: ChatGPT para pensar y planificar, Notion para organizar y Todoist para ejecutar.</p>
+<div class="tip">Contar con muchas herramientas no mejora la productividad por sí solo. Lo que marca la diferencia es una metodología que defina para qué sirve cada una y cómo se conectan.</div>
+<h3>Qué lograrás con esta guía</h3>
+<ol class="how"><li>Estructurar objetivos y actividades con ayuda de ChatGPT.</li><li>Organizar información con bases de datos en Notion.</li><li>Gestionar tareas, prioridades y fechas en Todoist.</li><li>Integrar las tres herramientas en un flujo de trabajo propio.</li><li>Aplicar el sistema en tus estudios, proyectos personales y actividades de PRODASEII.</li></ol>
+<h3>Las tres herramientas de un vistazo</h3>
+<div class="grid">
+<div class="card tool g"><b>ChatGPT</b>Asistente de IA para pensar, planificar y analizar.</div>
+<div class="card tool n"><b>Notion</b>Espacio de trabajo para organizar y centralizar información.</div>
+<div class="card tool t"><b>Todoist</b>Gestor de tareas para ejecutar y dar seguimiento.</div>
+</div>
+<h3>Cómo usar esta guía</h3>
+<p>Cada sección se entiende de forma independiente. Usa el menú lateral para consultar solo lo que necesites; hay ejercicios interactivos, una biblioteca de prompts reutilizables y un glosario para repasar.</p>
+</div>
+
+<!-- PRODUCTIVIDAD -->
+<div class="sec" id="s-productividad">
+<span class="tag">01</span><h2>Qué es la productividad</h2>
+<p class="lead">Ser productivo no es hacer más cosas en menos tiempo. Es usar bien tus recursos, definir prioridades y alcanzar resultados.</p>
+<h3>Señales de que falta organización</h3>
+<div class="grid">
+<div class="card"><b>Información dispersa</b>Datos repartidos entre chats, correos, notas y archivos.</div>
+<div class="card"><b>Compromisos olvidados</b>Fechas y entregas que dependen solo de la memoria.</div>
+<div class="card"><b>Sin seguimiento</b>No queda claro qué se hizo y qué falta.</div>
+<div class="card"><b>Pendientes acumulados</b>Listas largas sin prioridad.</div>
+<div class="card"><b>Poca visibilidad</b>Es difícil ver el avance de un proyecto.</div>
+</div>
+<h3>Una función para cada herramienta</h3>
+<div class="scroll"><table>
+<tr><th></th><th>ChatGPT</th><th>Notion</th><th>Todoist</th></tr>
+<tr><th>Función principal</th><td>Pensar, planificar, analizar</td><td>Organizar y centralizar</td><td>Ejecutar y recordar</td></tr>
+<tr><th>Unidad básica</th><td>Conversación e instrucción (prompt)</td><td>Página y base de datos</td><td>Tarea</td></tr>
+<tr><th>Úsala cuando…</th><td>Tienes una idea o meta general y necesitas estructurarla</td><td>Necesitas reunir información y ver el estado de un proyecto</td><td>Necesitas saber qué hacer hoy y cuándo vence</td></tr>
+<tr><th>Ejemplo</th><td>Convertir «organizar un evento» en actividades y plazos</td><td>Base de datos con responsables y estados</td><td>Tarea «Elaborar la invitación» con fecha y prioridad</td></tr>
+</table></div>
+<div class="tip">No necesitas más herramientas: necesitas usarlas de manera organizada.</div>
+</div>
+
+<!-- CHATGPT -->
+<div class="sec" id="s-chatgpt">
+<span class="tag">02 · Herramienta</span><h2>ChatGPT: tu asistente de productividad</h2>
+<p class="lead">Va más allá de responder preguntas: te ayuda a organizar información, analizar situaciones, estructurar proyectos y proponer soluciones.</p>
+<h3>Para qué sirve en la gestión del tiempo</h3>
+<div class="grid">
+<div class="card"><b>Planificar</b>Convierte objetivos generales en actividades concretas.</div>
+<div class="card"><b>Priorizar</b>Ordena actividades por importancia, urgencia y dependencia.</div>
+<div class="card"><b>Organizar</b>Estructura cronogramas, responsables y recursos.</div>
+<div class="card"><b>Analizar</b>Evalúa avances, detecta problemas y plantea mejoras.</div>
+</div>
+<h3>Cómo escribir una buena instrucción</h3>
+<p>Una instrucción efectiva tiene cuatro partes: <b>contexto</b> (la situación), <b>objetivo</b> (qué quieres lograr), <b>condiciones</b> (restricciones y características) y <b>resultado</b> (el formato esperado). Completa los campos y obtén un prompt listo para copiar.</p>
+<div class="card">
+<label for="p1">1 · Contexto</label><textarea id="p1">Soy integrante del área de GTH de una organización estudiantil.</textarea>
+<label for="p2">2 · Objetivo</label><textarea id="p2">Necesitamos organizar una actividad de integración para nuestros miembros. Ayúdame a estructurar el proyecto.</textarea>
+<label for="p3">3 · Condiciones</label><textarea id="p3">Identifica objetivos, actividades, responsables, plazos e indicadores de seguimiento.</textarea>
+<label for="p4">4 · Resultado</label><textarea id="p4">Presenta la información en una tabla.</textarea>
+<div class="out" id="prompt"></div>
+<p><button data-copy="#prompt">Copiar instrucción</button></p>
+</div>
+<div class="tip">Cuanto más contexto aporte tu instrucción, más útil será la propuesta. Compara «Ayúdame con un evento» con el ejemplo anterior.</div>
+<h3>Aplicaciones e integraciones</h3>
+<p>ChatGPT puede conectarse con aplicaciones externas, como Notion o Todoist, para consultar información y, según las capacidades y permisos disponibles en tu cuenta, realizar ciertas acciones. Revisa la documentación oficial para conocer qué está disponible en tu plan.</p>
+<h3>Operaciones habituales</h3>
+<ol class="how"><li>Describe tu situación con las cuatro partes: contexto, objetivo, condiciones y resultado.</li><li>Revisa la respuesta y pide ajustes en la misma conversación («reduce a 5 actividades», «agrega responsables»).</li><li>Solicita un formato específico: tabla, lista, cronograma.</li><li>Valida los datos, fechas y supuestos antes de usarlos.</li></ol>
+<div class="tip warn">ChatGPT no sustituye tu criterio. La información generada debe revisarse y validarse antes de tomar decisiones.</div>
+</div>
+
+<!-- NOTION -->
+<div class="sec" id="s-notion">
+<span class="tag">03 · Herramienta</span><h2>Notion: tu espacio de trabajo</h2>
+<p class="lead">Un espacio digital que permite centralizar información, crear documentos, gestionar bases de datos y organizar proyectos.</p>
+<h3>Conceptos fundamentales</h3>
+<div class="grid">
+<div class="card"><b>Páginas</b>Espacios donde organizas información.</div>
+<div class="card"><b>Bloques</b>Unidades de contenido (texto, lista, imagen…) que construyen páginas flexibles.</div>
+<div class="card"><b>Bases de datos</b>Estructuras que almacenan y gestionan información en registros.</div>
+<div class="card"><b>Propiedades</b>Características que describen cada registro: nombre, persona, estado, fecha.</div>
+<div class="card"><b>Vistas</b>Formas distintas de ver los mismos registros.</div>
+</div>
+<h3>Práctica: una base de datos, tres vistas</h3>
+<p>Una base de datos de actividades guarda cada actividad como un registro. Cambia de vista y toca un estado: los datos son los mismos, solo cambia cómo se muestran.</p>
+<div class="card">
+<div class="tabs" id="vtabs"><button data-v="t" class="on">Tabla</button><button data-v="b">Tablero</button><button data-v="c">Calendario</button></div>
+<div id="view" class="scroll"></div>
+</div>
+<h3>Propiedades y vistas</h3>
+<div class="scroll"><table>
+<tr><th>Propiedad</th><th>Tipo habitual</th><th>Qué responde</th></tr>
+<tr><td>Nombre</td><td>Título</td><td>¿Qué actividad es?</td></tr>
+<tr><td>Responsable</td><td>Persona</td><td>¿Quién se encarga?</td></tr>
+<tr><td>Estado</td><td>Estado o selección</td><td>¿En qué avance está?</td></tr>
+<tr><td>Fecha</td><td>Fecha</td><td>¿Para cuándo?</td></tr>
+</table></div>
+<div class="scroll" style="margin-top:12px"><table>
+<tr><th>Vista</th><th>Ideal para</th></tr>
+<tr><td>Tabla</td><td>Consultar y editar muchos registros a la vez</td></tr>
+<tr><td>Tablero</td><td>Ver el estado de las actividades por columnas</td></tr>
+<tr><td>Calendario</td><td>Identificar compromisos según su fecha</td></tr>
+</table></div>
+<h3>Relaciones entre bases de datos</h3>
+<p>Una base de <b>Proyectos</b> puede relacionarse con una base de <b>Actividades</b>: cada actividad queda vinculada a su proyecto y puedes ver todas las actividades de uno en particular.</p>
+<h3>Operaciones habituales</h3>
+<ol class="how"><li>Crea una página nueva y escribe «/» para abrir el menú de bloques.</li><li>Elige una vista de base de datos (tabla, tablero o calendario).</li><li>Agrega o edita propiedades desde los encabezados de columna.</li><li>Añade una vista adicional para ver los mismos registros de otra forma.</li><li>Para relacionar bases, usa una propiedad de tipo relación y elige la base que quieres vincular.</li></ol>
+<p style="color:var(--muted);font-size:14px">Los menús pueden cambiar con el tiempo; consulta la ayuda oficial de Notion.</p>
+<h3>Ejemplo aplicado: un gestor de clases</h3>
+<p>Notion puede convertir información dispersa en un sistema consultable. Un gestor de clases particulares, por ejemplo, organiza estudiantes, horarios, clases realizadas, modalidades, planes mensuales y reportes en bases de datos relacionadas:</p>
+<div class="grid">
+<div class="card"><b>Registro</b>Seguimiento de estudiantes y clases.</div>
+<div class="card"><b>Planes y horarios</b>Organización de planes mensuales y agenda.</div>
+<div class="card"><b>Reportes</b>Generación y consulta de resúmenes.</div>
+</div>
+<div class="tip">ChatGPT puede ayudarte a diseñar esa estructura, resolver dudas y mejorarla poco a poco.</div>
+</div>
+
+<!-- TODOIST -->
+<div class="sec" id="s-todoist">
+<span class="tag">04 · Herramienta</span><h2>Todoist: de la planificación a la acción</h2>
+<p class="lead">Gestor de tareas para organizar compromisos personales y actividades de distintos proyectos.</p>
+<h3>Conceptos fundamentales</h3>
+<div class="grid">
+<div class="card"><b>Proyectos</b>Agrupan actividades relacionadas.</div>
+<div class="card"><b>Secciones</b>Dividen un proyecto en etapas o categorías.</div>
+<div class="card"><b>Tareas</b>Representan acciones concretas.</div>
+<div class="card"><b>Subtareas</b>Descomponen actividades más amplias.</div>
+<div class="card"><b>Prioridades</b>Indican qué requiere mayor atención.</div>
+<div class="card"><b>Fechas y recordatorios</b>Organizan los compromisos en el tiempo.</div>
+</div>
+<h3>Proyecto, tarea y subtarea</h3>
+<div class="scroll"><table>
+<tr><th>Elemento</th><th>Qué es</th><th>Ejemplo</th></tr>
+<tr><td>Proyecto</td><td>Un resultado que requiere varias acciones</td><td>Organizar una actividad de integración</td></tr>
+<tr><td>Tarea</td><td>Una acción clara y ejecutable</td><td>Elaborar la invitación</td></tr>
+<tr><td>Subtarea</td><td>Un paso dentro de una tarea</td><td>Redactar el texto de la invitación</td></tr>
+</table></div>
+<div class="tip">Una buena tarea empieza con un verbo y se puede terminar. «Evento» no es una tarea; «Confirmar participantes» sí.</div>
+<h3>Práctica: proyecto «Actividad de integración»</h3>
+<div class="card"><div id="tasks"></div><p id="tcount" style="margin:10px 0 0;font-size:14px;color:var(--muted)"></p></div>
+<h3>Operaciones habituales</h3>
+<ol class="how"><li>Crea un proyecto para cada resultado que quieras lograr.</li><li>Agrega tareas con verbos de acción y, si hace falta, divídelas en subtareas.</li><li>Asigna fecha de cumplimiento y recordatorio.</li><li>Define la prioridad de cada tarea.</li><li>Revisa tu lista cada día y marca lo completado.</li></ol>
+<div class="tip">Una planificación no genera resultados por sí sola: necesitas ejecutar y dar seguimiento.</div>
+</div>
+
+<!-- FLUJO -->
+<div class="sec" id="s-flujo">
+<span class="tag">05 · Método</span><h2>Integración: tu sistema de trabajo</h2>
+<p class="lead">Las tres herramientas funcionan como un proceso: planificas, organizas, ejecutas y evalúas. Toca cada etapa.</p>
+<div class="flow" id="flow"></div>
+<div class="loop">↺ La evaluación alimenta una nueva planificación.</div>
+<div class="card" id="detail"></div>
+<div class="tip warn">Este es un modelo de trabajo complementario. No implica una sincronización automática entre todas las herramientas; tú decides qué información pasa de una a otra.</div>
+<h3>Caso práctico: actividad de integración</h3>
+<p>El área de GTH organiza una actividad de integración para los miembros de PRODASEII. Debe definir actividades, responsables, fechas y mecanismos de seguimiento.</p>
+<div class="scroll"><table>
+<tr><th>Paso</th><th>Herramienta</th><th>Qué haces</th><th>Resultado</th></tr>
+<tr><td>1</td><td>ChatGPT</td><td>Pides una propuesta con objetivo, actividades, responsables, plazos e indicadores</td><td>Plan inicial en tabla</td></tr>
+<tr><td>2</td><td>Notion</td><td>Creas el registro del proyecto y una base de actividades</td><td>Proyecto centralizado y consultable</td></tr>
+<tr><td>3</td><td>Todoist</td><td>Registras las actividades por ejecutar, con prioridad y fecha</td><td>Lista de acción con recordatorios</td></tr>
+<tr><td>4</td><td>ChatGPT</td><td>Analizas los avances y pides acciones de mejora</td><td>Ajustes para el siguiente ciclo</td></tr>
+</table></div>
+<h3>Propiedades sugeridas en Notion para el caso</h3>
+<p>Actividad · Responsable · Estado · Fecha de cumplimiento · Proyecto relacionado.</p>
+</div>
+
+<!-- APLICACIONES -->
+<div class="sec" id="s-aplicaciones">
+<span class="tag">06 · Aplicación</span><h2>Aplícalo a tus proyectos</h2>
+<p class="lead">El mismo modelo sirve en contextos distintos. Estos ejemplos muestran el rol de cada herramienta.</p>
+<div class="scroll"><table>
+<tr><th>Contexto</th><th>ChatGPT</th><th>Notion</th><th>Todoist</th></tr>
+<tr><td><b>Organización académica</b></td><td>Divide un trabajo final en etapas y estima tiempos</td><td>Base de cursos, entregas y fuentes</td><td>Tareas por semana con fechas de entrega</td></tr>
+<tr><td><b>Actividades de GTH</b></td><td>Propone dinámicas, responsables e indicadores</td><td>Base de actividades y participantes</td><td>Tareas de coordinación y confirmación</td></tr>
+<tr><td><b>Seguimiento de proyectos</b></td><td>Analiza avances y sugiere mejoras</td><td>Proyectos y actividades relacionados</td><td>Tareas con prioridad por responsable</td></tr>
+<tr><td><b>Planificación de eventos</b></td><td>Arma cronograma y lista de recursos</td><td>Tablero por estado y calendario</td><td>Recordatorios de preparativos</td></tr>
+<tr><td><b>Proyectos personales</b></td><td>Convierte una meta en pasos concretos</td><td>Página con ideas y recursos</td><td>Hábitos y pendientes diarios</td></tr>
+</table></div>
+<div class="tip">Elige un proyecto real tuyo y recorre el flujo completo. Tu primer prompt puede salir de la biblioteca de la siguiente sección.</div>
+</div>
+
+<!-- PROMPTS -->
+<div class="sec" id="s-prompts">
+<span class="tag">07 · Biblioteca</span><h2>Prompts reutilizables</h2>
+<p class="lead">Reemplaza lo que está entre [corchetes] por los datos de tu caso y cópialos.</p>
+<div id="plib"></div>
+</div>
+
+<!-- GLOSARIO -->
+<div class="sec" id="s-glosario">
+<span class="tag">08 · Referencia</span><h2>Glosario</h2>
+<input id="gq" placeholder="Buscar un término…" aria-label="Buscar término">
+<dl id="gl"></dl>
+</div>
+
+<!-- RECURSOS -->
+<div class="sec" id="s-recursos">
+<span class="tag">09 · Recursos</span><h2>Documentación oficial y cierre</h2>
+<p>Las funciones y los menús cambian con el tiempo. Para verificar lo que está disponible en tu plan, consulta siempre las páginas oficiales.</p>
+<div class="grid">
+<div class="card tool g"><b>ChatGPT</b><a class="ext" href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a><br><a class="ext" href="https://help.openai.com/" target="_blank" rel="noopener">Centro de ayuda</a></div>
+<div class="card tool n"><b>Notion</b><a class="ext" href="https://www.notion.com/" target="_blank" rel="noopener">notion.com</a><br><a class="ext" href="https://www.notion.com/help" target="_blank" rel="noopener">Centro de ayuda</a></div>
+<div class="card tool t"><b>Todoist</b><a class="ext" href="https://www.todoist.com/" target="_blank" rel="noopener">todoist.com</a><br><a class="ext" href="https://www.todoist.com/help" target="_blank" rel="noopener">Centro de ayuda</a></div>
+</div>
+<h3>Ideas clave</h3>
+<ol class="how"><li>La productividad requiere organización, planificación y seguimiento.</li><li>ChatGPT mejora el análisis y la planificación.</li><li>Notion centraliza información y gestiona proyectos.</li><li>Todoist convierte compromisos en acciones concretas.</li><li>La integración debe responder a tus necesidades.</li></ol>
+<div class="tip">El verdadero valor de estas herramientas no está en utilizarlas todas, sino en saber cuándo y cómo aprovecharlas para trabajar mejor.</div>
+<div class="card"><label for="mine">Tu siguiente paso: ¿qué actividad o proyecto propio vas a organizar con este sistema?</label><textarea id="mine" placeholder="Escribe tu idea aquí…"></textarea></div>
+</div>
+
+<div class="pager"><button id="prev">← Anterior</button><button id="next">Siguiente →</button></div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const S=[['inicio','Inicio'],['productividad','Productividad'],['chatgpt','ChatGPT'],['notion','Notion'],['todoist','Todoist'],['flujo','Flujo integrado'],['aplicaciones','Aplicaciones'],['prompts','Prompts'],['glosario','Glosario'],['recursos','Recursos']];
+$('#side').innerHTML='<div class="brand">PRODASEII</div><div class="ttl">Guía de productividad digital</div>'+S.map((s,i)=>`<a href="#${s[0]}" data-id="${s[0]}"><b>${i||''}</b>${s[1]}</a>`).join('')+'<button id="theme" aria-label="Cambiar tema">◐ Tema</button>';
+$('#theme').onclick=()=>{const r=document.documentElement;const d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'light':'dark'};
+let cur=0;
+function route(){
+ const h=location.hash.slice(1);const i=Math.max(0,S.findIndex(s=>s[0]===h));cur=i;
+ document.querySelectorAll('.sec').forEach(e=>e.classList.toggle('show',e.id==='s-'+S[i][0]));
+ document.querySelectorAll('#side a').forEach(a=>{a.classList.toggle('on',a.dataset.id===S[i][0]);if(a.classList.contains('on'))a.scrollIntoView({block:'nearest',inline:'center'})});
+ $('#prev').style.visibility=i?'visible':'hidden';$('#next').style.visibility=i<S.length-1?'visible':'hidden';
+ window.scrollTo(0,0);
+}
+$('#prev').onclick=()=>location.hash=S[cur-1][0];
+$('#next').onclick=()=>location.hash=S[cur+1][0];
+addEventListener('hashchange',route);route();
+// copiar
+function copyText(t,btn){const o=btn.textContent;const done=()=>{btn.textContent='Copiado';setTimeout(()=>btn.textContent=o,1500)};navigator.clipboard?navigator.clipboard.writeText(t).then(done,()=>{btn.textContent='Selecciona y copia'}):btn.textContent='Selecciona y copia'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copyText($(b.dataset.copy).textContent,b)});
+// constructor
+function bp(){$('#prompt').textContent=['#p1','#p2','#p3','#p4'].map(i=>$(i).value.trim()).filter(Boolean).join(' ')}
+['#p1','#p2','#p3','#p4'].forEach(i=>$(i).addEventListener('input',bp));bp();
+// Notion demo
+const ST=['Pendiente','En proceso','Listo'];
+const acts=[{n:'Diseñar dinámica',r:'GTH',s:0,f:'18/12'},{n:'Elaborar invitación',r:'MKT',s:1,f:'19/12'},{n:'Confirmar participantes',r:'GTH',s:0,f:'20/12'}];
+let view='t';
+const sb=(a,i)=>`<button class="st s${a.s}" data-i="${i}" title="Toca para cambiar el estado">${ST[a.s]}</button>`;
+function render(){
+ let h='';
+ if(view==='t')h='<table><tr><th>Actividad</th><th>Responsable</th><th>Estado</th><th>Fecha</th></tr>'+acts.map((a,i)=>`<tr><td>${a.n}</td><td>${a.r}</td><td>${sb(a,i)}</td><td>${a.f}</td></tr>`).join('')+'</table>';
+ if(view==='b')h='<div class="board">'+ST.map((s,k)=>`<div class="col"><h4>${s}</h4>${acts.map((a,i)=>a.s===k?`<div class="item">${a.n}<small>${a.r} · ${a.f}</small>${sb(a,i)}</div>`:'').join('')}</div>`).join('')+'</div>';
+ if(view==='c')h='<div class="board">'+[...new Set(acts.map(a=>a.f))].map(f=>`<div class="col"><h4>${f}</h4>${acts.map((a,i)=>a.f===f?`<div class="item">${a.n}<small>${a.r}</small>${sb(a,i)}</div>`:'').join('')}</div>`).join('')+'</div>';
+ $('#view').innerHTML=h;
+ $('#view').querySelectorAll('.st').forEach(b=>b.onclick=()=>{const a=acts[b.dataset.i];a.s=(a.s+1)%3;render()});
+}
+$('#vtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.v;$('#vtabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
+render();
+// Todoist demo
+const tasks=[{t:'Definir la dinámica',p:'P1',f:'18/12'},{t:'Elaborar la invitación',p:'P2',f:'19/12'},{t:'Confirmar participantes',p:'P1',f:'20/12'},{t:'Coordinar los recursos',p:'P3',f:'21/12'}];
+function rt(){
+ $('#tasks').innerHTML=tasks.map((k,i)=>`<label class="task ${k.d?'done':''}"><input type="checkbox" data-i="${i}" ${k.d?'checked':''}><span>${k.t}</span><em>${k.p} · ${k.f}</em></label>`).join('');
+ $('#tasks').querySelectorAll('input').forEach(c=>c.onchange=()=>{tasks[c.dataset.i].d=c.checked;rt()});
+ $('#tcount').textContent=tasks.filter(k=>k.d).length+' de '+tasks.length+' tareas completadas';
+}
+rt();
+// Flujo
+const steps=[
+{k:'ChatGPT',c:'g',t:'1 · Planificar',d:'Convierte tu meta en un plan: objetivo, actividades, responsables, plazos e indicadores. Tú revisas y validas.'},
+{k:'Notion',c:'n',t:'2 · Organizar',d:'Registra el proyecto y sus actividades en una base de datos con propiedades (responsable, estado, fecha). Aquí vive la información completa.'},
+{k:'Todoist',c:'t',t:'3 · Ejecutar',d:'Lleva a Todoist las actividades que debes realizar, con prioridad, fecha y recordatorio. Aquí decides qué haces hoy.'},
+{k:'Evaluación',c:'g',t:'4 · Evaluar',d:'Revisa avances, identifica retrasos y pide a ChatGPT un análisis con propuestas de mejora para el siguiente ciclo.'}];
+function flow(i){
+ $('#flow').innerHTML=steps.map((s,j)=>`<button class="${s.c} ${j===i?'on':''}" data-i="${j}">${s.k}</button>`).join('<i>→</i>');
+ $('#flow').querySelectorAll('button').forEach(b=>b.onclick=()=>flow(+b.dataset.i));
+ $('#detail').innerHTML=`<b>${steps[i].t}</b><p>${steps[i].d}</p>`;
+}
+flow(0);
+// Prompts
+const P=[
+['Planificación','Estructurar un proyecto','Soy [rol] en [organización o curso]. Necesito [objetivo del proyecto]. Ayúdame a estructurarlo con objetivos, actividades, responsables, plazos e indicadores de seguimiento. Preséntalo en una tabla.'],
+['Priorización','Ordenar pendientes','Estas son mis tareas pendientes: [lista]. Clasifícalas según importancia, urgencia y dependencias entre ellas, y sugiere el orden en que debería hacerlas. Explica brevemente tu criterio.'],
+['Organización','Cronograma semanal','Tengo [número] semanas para [meta] y dispongo de [horas] por semana. Propón un cronograma semanal con entregables y señala los riesgos de retraso.'],
+['Notion','Diseñar una base de datos','Quiero gestionar [tema] en Notion. Sugiere qué bases de datos necesito, qué propiedades debe tener cada una, cómo se relacionan y qué vistas me convienen.'],
+['Todoist','Descomponer en tareas','Convierte este objetivo en tareas ejecutables que empiecen con un verbo: [objetivo]. Para cada una indica prioridad sugerida (alta, media o baja) y una fecha tentativa si hoy es [fecha].'],
+['Análisis','Evaluar el avance','Este es el estado actual de mi proyecto: [actividades con estado y fecha]. Identifica retrasos, posibles causas y propón tres acciones de mejora.'],
+['Académico','Plan de estudio','Tengo un examen de [materia] el [fecha] y debo repasar estos temas: [temas]. Crea un plan de estudio con sesiones cortas, repasos y tiempo de descanso.']];
+$('#plib').innerHTML=P.map((p,i)=>`<div class="card pr" style="margin-bottom:10px"><span class="cat">${p[0]}</span> · <b style="display:inline">${p[1]}</b><pre id="pp${i}">${p[2]}</pre><button data-copy="#pp${i}">Copiar</button></div>`).join('');
+// Glosario
+const G=[['Base de datos','Estructura que almacena información en registros descritos por propiedades.'],['Bloque','Unidad de contenido en Notion: un párrafo, una lista, una imagen, una tabla.'],['Contexto','Parte de un prompt que explica la situación de partida.'],['Evaluación','Revisión de avances para identificar logros y mejoras.'],['Integración','Uso coordinado de varias herramientas dentro de un mismo flujo de trabajo.'],['Página','Espacio de Notion donde se organiza información.'],['Prioridad','Nivel de atención que requiere una tarea.'],['Productividad','Uso adecuado de recursos y prioridades para alcanzar resultados.'],['Prompt','Instrucción que se le da a ChatGPT.'],['Propiedad','Característica que describe un registro, como responsable, estado o fecha.'],['Proyecto','Conjunto de actividades orientadas a un resultado.'],['Recordatorio','Aviso asociado a una tarea para no olvidar un compromiso.'],['Registro','Cada fila o elemento de una base de datos.'],['Relación','Vínculo entre registros de dos bases de datos.'],['Sección','División de un proyecto de Todoist en etapas o categorías.'],['Subtarea','Paso que descompone una tarea más amplia.'],['Tarea','Acción concreta y ejecutable.'],['Vista','Forma de visualizar los mismos registros: tabla, tablero o calendario.']];
+function gl(q){q=(q||'').toLowerCase();$('#gl').innerHTML=G.filter(g=>(g[0]+g[1]).toLowerCase().includes(q)).map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')||'<dd>Sin resultados.</dd>'}
+$('#gq').addEventListener('input',e=>gl(e.target.value));gl();
+</script>
+</body>
+</html>
